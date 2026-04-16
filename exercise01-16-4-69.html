@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gap</title>
+</head>
+<body>
+    <h1>จำนวน: <span id="counter">0</span></h1>
+    
+    <button id="addBtn">เพิ่มตัวเลข</button>
+
+    <script>
+        // 1: "หยิบ" ของที่ต้องใช้มาถือไว้
+        const display = document.getElementById('counter');
+        const btn = document.getElementById('addBtn');
+
+        // 2: สร้าง "หน่วยความจำ" ไว้เก็บตัวเลข
+        let count = 0;
+
+        // 3: "ดักฟัง" เสียงคลิก 
+        btn.addEventListener('click', function() {
+            // 3.1 เพิ่มค่าตัวเลขขึ้นทีละ 1
+            count = count + 1; 
+
+            // 3.2 สั่งให้ DOM อัปเดตข้อความบนหน้าเว็บ
+            display.innerText = count;
+        });
+    </script>
+</body>
+</html>
