@@ -73,7 +73,7 @@ buyMotopunkBtn.addEventListener('click', () => {
         motopunkDisplay.innerText = motopunks;
         motopunkCostDisplay.innerText = motopunkCost;
     } else {
-        alert("ระยะทางไม่พอ! ไปซิ่งมาอีก!");
+        alert("โห่ พี่ได้ระยะทางแค่นี้จะจ้างผมแว้นเหรอ?");
     }
 });
 
