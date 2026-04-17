@@ -10,14 +10,18 @@
     <section> 
     <div class="Biker-container">
         <h1 id="score-display">0 KM</h1>
-        <img id="biker-btn" src="https://www.image2url.com/r2/default/images/1776400399193-e73733be-430d-4937-977d-1f070ed9184d.png" width="200" style="cursor: pointer;">
         <p>บิดคันเร่งเพื่อสะสมระยะทาง</p>
+        <img id="biker-btn" src="https://www.image2url.com/r2/default/images/1776400399193-e73733be-430d-4937-977d-1f070ed9184d.png" width="200" style="cursor: pointer;">
     </div>
     </section>
 
     <!-- อัปเกรดแรงบิดพร้อมแต้มการคลิก -->
     <section>
-    <div>
+    <div class="upgrade-section">
+        <button id="upgrade-torque" style="background: #3498db; padding: 10px; color: white;">
+            ปรับแต่งแรงบิด (ราคา <span id="torque-cost">50</span> KM)
+        </button>
+        <p>แรงบิดปัจจุบัน: <span id="torque-display">1</span> KM / คลิก</p>
     </div>
     </section>
 
@@ -25,7 +29,7 @@
      <section>
         <div class="shop-section">
             <button id="buy-motopunk" style="background-color: #f39c12; padding: 10px;">
-                    จ้างเด็กแว้น (ราคา 100 KM)
+                    จ้างเด็กแว้น (ราคา <span id="motopunk-cost-display">100</span> KM)
             </button>
             <p>จำนวนเด็กแว้น: <span id="motopunk-count">0</span> คน</p>
         </div>
@@ -34,7 +38,7 @@
      <section>
         <div class="shop-section">
             <button id="buy-chopperbiker" style="background-color: #949494; padding: 10px;">
-                    จ้างคนขับช็อปเปอร์ (ราคา 1000 KM)
+                    จ้างคนขับช็อปเปอร์ (ราคา <span id="chopperbiker-cost-display">1000</span> KM)
             </button>
             <p>จำนวนคนขับช็อปเปอร์: <span id="chopperbiker-count">0</span> คน</p>
         </div>
