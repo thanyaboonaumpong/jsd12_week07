@@ -1,17 +1,34 @@
 //กดได้แต้ม
 const bikerBtn = document.getElementById('biker-btn');
 const scoredisplay = document.getElementById('score-display');
-const revSound = new Audio('https://www.soundjay.com/buttons/sounds/button-16.mp3');
+const revSound = new Audio('sound-click.mp3');
 
 let torque = 1;
 let score = 0;
 
 bikerBtn.addEventListener('click', () => {
     revSound.currentTime = 0;
-    revSound.play();
+    revSound.play().catch(e => console.log("Sound Not Available"));
     score = score + torque; //เพิ่มกดแล้วอัปเกรด
     scoredisplay.innerText = `${score} KM`;
+
 });
+//เกี่ยวกับ Effect รูป
+bikerBtn.addEventListener('mousedown', () => {
+    bikerBtn.style.transform = 'scale(0.95)';
+    bikerBtn.style.transition = '0.05s';
+});
+bikerBtn,addEventListener('mouseup', () => {
+    bikerBtn.style.transform = 'scale(1.0)';
+});
+bikerBtn.addEventListener('mouseleave', () => {
+    bikerBtn.style.transform = 'scale(1.0)';
+});
+
+
+
+
+
 //อัปเกรดแรงบิด
 const upgradeTorqueBtn = document.getElementById('upgrade-torque');
 const torqueDisplay = document.getElementById('torque-display');
@@ -117,7 +134,7 @@ buyTouringBikerBtn.addEventListener('click', () => {
         touringbikerDisplay.innerText = touringbikers;
         touringbikerCostDisplay.innerText = touringbikerCost;
     } else {
-        alert("อะไหล่พี่ไม่แพงเท่าพวกช็อปเปอร์ แต่ทักษะสูงนะ ขอค่าระยะทางเยอะๆหน่อยนะน้อง")
+        alert("อะไหล่พี่ไม่แพงเท่าพวกช็อปเปอร์ แต่พี่มีทักษะการขับขี่สูงนะ ขอค่าระยะทางเยอะๆหน่อยนะน้อง")
     }
 });
 
