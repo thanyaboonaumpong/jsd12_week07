@@ -14,7 +14,7 @@ const buyMotopunkBtn = document.getElementById('buy-motopunk');
 const motopunkDisplay = document.getElementById('motopunk-count');
 
 let motopunks = 0;
-let motopunkCost = 10;
+let motopunkCost = 100;
 
 buyMotopunkBtn.addEventListener('click', () => {
     if (score >= motopunkCost) { //ถ้าระยะทาง KM ของUserพอ
@@ -30,7 +30,33 @@ buyMotopunkBtn.addEventListener('click', () => {
 
 setInterval(() => {
     if (motopunks > 0) {
-        score += motopunks; //เพิ่มระยะทางตามเด็กแว้นที่เราจ้าง
+        score += motopunks; //เพิ่มระยะทางตามเด็กแว้นที่เราจ้าง (1แต้มต่อ1วิ)
         scoredisplay.innerText = `${score} KM`;
     }
 }, 1000); //1000 มิลลิวินาที= 1วินาที
+
+//จ้างคนขับช็อปเปอร์ให้ซิ่งเอาระยะทางแทนเรา แต้มจะขึ้นไวมาก แต่จำนวนแต้มต่อวิจะได้ไม่เยอะ เพราะเครื่องยนต์กลุ่มนี้เน้นรอบต้นจัดๆ
+const buyChopperBikerBtn = document.getElementById('buy-chopperbiker');
+const chopperbikerDisplay = document.getElementById('chopperbiker-count');
+
+let chopperbikers = 0;
+let chopperbikerCost = 1000;
+
+buyChopperBikerBtn.addEventListener('click', () => {
+    if (score >= chopperbikerCost) {
+        score -= chopperbikerCost;
+        chopperbikers += 1;
+
+        scoredisplay.innerText = `${score} KM`;
+        chopperbikerDisplay.innerText = chopperbikers;
+    } else {
+        alert("อะไหล่พวกข้ามันแพงนะเด็กน้อย! ไปเก็บความเร็วให้ได้เยอะๆแล้วข้าจะคิดอีกที!")
+    }
+});
+
+setInterval(() => {
+    if (chopperbikers > 0) {
+        score += (chopperbikers * 2);//เพิ่มระยะทางตามคนขับช็อปเปอร์ที่เราจ้าง (2แต้มต่อ1วิ แต่เร็วมากๆ)
+        scoredisplay.innerText = `${score} KM`;
+    }
+}, 300);
